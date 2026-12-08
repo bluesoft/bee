@@ -137,7 +137,7 @@ class PostgresDatabaseReader implements DatabaseReader {
 		ic.numeric_scale as data_scale, coalesce(ic.column_default, ic.generation_expression) as data_default,
 		col_description(to_regclass(it.table_name)::regclass::oid, ic.ordinal_position) as comments
 		from information_schema.columns ic
-		inner join information_schema.tables it on it.table_name = ic.table_name
+        inner join information_schema.tables it on it.table_name = ic.table_name and it.table_schema = ic.table_schema
 		where ic.table_schema not in ('pg_catalog' , 'information_schema' , 'utl_file')
 		and it.table_type = 'BASE TABLE'
 		order by ic.table_name, ic.ordinal_position
@@ -156,7 +156,7 @@ class PostgresDatabaseReader implements DatabaseReader {
         ic.numeric_scale as data_scale, coalesce(ic.column_default, ic.generation_expression) as data_default,
         col_description(to_regclass(it.table_name)::regclass::oid, ic.ordinal_position) as comments
         from information_schema.columns ic
-        inner join information_schema.tables it on it.table_name = ic.table_name
+        inner join information_schema.tables it on it.table_name = ic.table_name and it.table_schema = ic.table_schema
         where ic.table_schema not in ('pg_catalog' , 'information_schema' , 'utl_file')
         and it.table_type = 'BASE TABLE'
         and lower(ic.table_name) = lower(?)
