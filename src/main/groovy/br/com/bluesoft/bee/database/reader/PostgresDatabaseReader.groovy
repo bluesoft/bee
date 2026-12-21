@@ -432,17 +432,16 @@ class PostgresDatabaseReader implements DatabaseReader {
     }
 
     final static def SEQUENCES_QUERY = '''
-			select c.relname as sequence_name, '1' as min_value   
-			from pg_class c 
-			where c.relkind = 'S'
-			order by c.relname
-		'''
+        select sequence_name, minimum_value as min_value
+        from information_schema.sequences
+        order by sequence_name
+    '''
     final static def SEQUENCES_QUERY_BY_NAME = '''
-			select c.relname as sequence_name, '1' as min_value   
-			from pg_class c 
-			where c.relkind = 'S' and lower(c.relname) = lower(?)
-			order by c.relname
-		'''
+        select sequence_name, minimum_value as min_value
+        from information_schema.sequences
+        where lower(sequence_name) = lower(?)
+        order by sequence_name
+    '''
 
     def getSequences(objectName) {
         def sequences = [:]

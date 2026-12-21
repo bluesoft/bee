@@ -8,7 +8,13 @@ import br.com.bluesoft.bee.util.RDBMS
 abstract class BeeSchemaCreator {
 
     void createSequences(def file, def schema) {
-        schema.sequences*.value.each { file << "create sequence ${it.name};\n" }
+        schema.sequences*.value.each {
+            def seq = "create sequence ${it.name}"
+            if (it.minValue > 1)
+                seq += " start with ${it.minValue}"
+            seq += ";\n"
+            file <<  seq
+        }
         file << "\n"
     }
 
